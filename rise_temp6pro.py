@@ -160,6 +160,14 @@ def read_temp():
             return entry.current
     if coretemp:
         return coretemp[0].current
+    for chip in ("k10temp", "zenpower"):
+        entries = temps.get(chip) or []
+        for label in ("Tdie", "Tctl"):
+            for entry in entries:
+                if entry.label == label:
+                    return entry.current
+        if entries:
+            return entries[0].current
     for entries in temps.values():
         if entries:
             return entries[0].current
